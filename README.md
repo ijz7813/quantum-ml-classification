@@ -19,7 +19,7 @@ Use the same stratified train/test split and features for all models. Fit scalin
 
 ## Setup
 
-Use Python 3.11 or 3.12 in a virtual environment:
+This environment was validated with Python 3.13.4 on macOS (Apple Silicon). Create a virtual environment:
 
 ```bash
 python3 -m venv .venv
@@ -31,7 +31,7 @@ jupyter lab
 
 On Windows, activate with `.venv\Scripts\activate` instead.
 
-The requirements specify starting compatibility ranges, not a tested lockfile. After validating an environment, record exact versions with `python -m pip freeze > requirements-lock.txt`.
+The installed versions are recorded in `requirements-lock.txt`. To reproduce this environment, install with `python -m pip install -r requirements-lock.txt`. Other platforms may require compatible version adjustments.
 
 ## Project organization
 
@@ -42,8 +42,8 @@ The requirements specify starting compatibility ranges, not a tested lockfile. A
 
 ## Milestones
 
-- [ ] Load and visualize the two-class Iris dataset.
-- [ ] Implement shared preprocessing and classical baselines.
+- [x] Load and visualize the two-class Iris dataset.
+- [x] Implement shared preprocessing and classical baselines.
 - [ ] Train a one-layer VQC on a simulator.
 - [ ] Run the circuit-layer experiment with repeated seeds.
 - [ ] Compare accuracy, runtime, convergence, and variability.
@@ -61,4 +61,12 @@ Create a branch for each task, make small commits, and open a pull request befor
 
 ## Status
 
-Repository scaffold only. Models and experiments have not yet been implemented or run.
+The first notebook implements data exploration and fixed classical baselines. Quantum training is the next milestone.
+
+Open `notebooks/01_classical_baselines.ipynb` in Jupyter and run its cells in order. It saves metrics, test predictions, split metadata, and figures under `results/`. You can also run the baselines without Jupyter:
+
+```bash
+python src/baselines.py
+```
+
+These are preliminary results on one 20-example test set. Each error changes accuracy by five percentage points. Do not tune models against this test set; use validation within the training set for further development.
