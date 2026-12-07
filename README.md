@@ -70,3 +70,13 @@ python src/baselines.py
 ```
 
 These are preliminary results on one 20-example test set. Each error changes accuracy by five percentage points. Do not tune models against this test set; use validation within the training set for further development.
+
+## Comparing the notebooks
+
+1. Run `notebooks/01_classical_baselines.ipynb` for the classical walkthrough.
+2. Run `notebooks/QCFinalProjectv2.ipynb` for all 15 quantum experiments. This also reruns the classical models in the same environment.
+3. Run `notebooks/02_comparison.ipynb` to validate row IDs, labels, and exported accuracies and generate the comparison figure.
+
+On qBraid, clone the full repository so `src/` is available. Install dependencies before running notebooks; the notebooks do not upgrade packages during execution. All results are local finite-shot statevector simulation (1024 shots), not hardware runs. Initial parameters and sampler randomness are explicitly seeded. Circuit depth is measured after decomposition into a recorded common gate basis, not against a hardware target.
+
+Use all five runs per layer, not the best test run. Across-seed standard deviation describes initialization/sampling variation on one split; it does not estimate generalization uncertainty. This is an exploratory comparison on an already-inspected test set. Further tuning must use training-only validation and an independent final evaluation. Runtime measurements are descriptive and not quantum speedup evidence.
